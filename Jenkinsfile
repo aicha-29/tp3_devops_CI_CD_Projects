@@ -1,10 +1,10 @@
-    pipeline {
+pipeline {
     agent any
     stages {
         stage('Clonage') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/aicha-29/tp3_devops_CI_CD_Projects.git'
+                    url: 'https://github.com/TON_USER/CI_Project.git'
             }
         }
         stage('Vérification Python') {
@@ -16,6 +16,11 @@
         stage('Installation des dépendances') {
             steps {
                 bat 'python -m pip install -r requirements.txt'
+            }
+        }
+        stage('Analyse qualité - Pylint') {
+            steps {
+                bat 'python -m pylint calculator.py || exit /b 0'
             }
         }
         stage('Tests unitaires') {
