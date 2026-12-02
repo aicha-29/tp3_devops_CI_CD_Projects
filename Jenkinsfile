@@ -20,7 +20,7 @@ pipeline {
         }
         stage('Analyse qualité - Pylint') {
             steps {
-                bat 'python -m pylint calculator.py || exit /b 0'
+                bat 'python -m pylint calculator.py --fail-under=8'
             }
         }
         stage('Tests unitaires') {
