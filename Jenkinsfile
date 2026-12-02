@@ -4,7 +4,7 @@ pipeline {
         stage('Clonage') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/TON_USER/CI_Project.git'
+                    url: 'https://github.com/aicha-29/tp3_devops_CI_CD_Projects'
             }
         }
         stage('Vérification Python') {
