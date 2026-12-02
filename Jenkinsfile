@@ -44,6 +44,15 @@ pipeline {
                 '''
             }
         }
+        stage("Publication de l'artefact") {
+            steps {
+                bat '''
+                    curl -v -u admin:29993ed4-7a44-4f93-90a3-d7a0b61c1594 ^
+                        --upload-file Release.zip ^
+                        http://localhost:8081/repository/python-release/Release.zip
+                '''
+    }
+}
     }
     post {
         always { echo 'Pipeline terminé' }
